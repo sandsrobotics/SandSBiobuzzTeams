@@ -2,13 +2,18 @@ package org.firstinspires.ftc.teamcode.opmode.teleop;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.camerastream.PanelsCameraStream;
+import com.bylazar.gamepad.GamepadManager;
+import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import android.graphics.Color;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -24,7 +29,7 @@ import android.util.Size;
 /**
  * Bench test: turn one motor on/off and set its target RPM from the Driver Station gamepad.
  *
- * Controls (gamepad1):
+ * Controls (gamepad1, or a controller connected via the Panels Gamepad page):
  *   A           - toggle motor on / off
  *   dpad up/down    - target RPM +/- 100
  *   dpad right/left - target RPM +/- 10
@@ -42,7 +47,8 @@ import android.util.Size;
 @TeleOp(name = "Two Ball Spin", group = "Test")
 public class TwoBallSpinTest extends LinearOpMode {
 
-    static final String MOTOR_NAME = "motor0";
+    static final String MOTOR0_NAME = "motor0";
+    static final String MOTOR1_NAME = "motor1";
     // Encoder ticks per output-shaft revolution (28 = bare goBILDA 6000 RPM motor)
     static final double TICKS_PER_REV = 28.0;
     // Approximate no-load max RPM; the target is clamped to this
@@ -81,12 +87,19 @@ public class TwoBallSpinTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, MOTOR_NAME);
+        DcMotorEx motor = hardwareMap.get(DcMotorEx.class, MOTOR0_NAME);
 //        motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         motor.setDirection(DcMotorEx.Direction.REVERSE);
-        motor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
+        motor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         motor.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, launchSpinPID);
+
+        DcMotorEx motor1 = hardwareMap.get(DcMotorEx.class, MOTOR1_NAME);
+//        motor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        motor1.setDirection(DcMotorEx.Direction.FORWARD);
+        motor1.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        motor1.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        motor1.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, launchSpinPID);
 
         NormalizedColorSensor colorSensorTop = hardwareMap.get(NormalizedColorSensor.class, COLOR_1_NAME);
         NormalizedColorSensor colorSensorBottom = hardwareMap.get(NormalizedColorSensor.class, COLOR_2_NAME);
@@ -103,12 +116,13 @@ public class TwoBallSpinTest extends LinearOpMode {
 
         boolean on = false;
         boolean reversed = true;
-        int targetRpm = 1900;
+        int targetRpm = 1700;
 
         // previous button states for edge detection
         boolean pA = false, pB = false, pUp = false, pDown = false, pLeft = false, pRight = false;
 
         TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
+        GamepadManager panelsPad1 = PanelsGamepad.INSTANCE.getFirstManager();
 
         ZZ_CameraStream cameraStream = new ZZ_CameraStream();
         VisionPortal portal = new VisionPortal.Builder()
@@ -119,26 +133,29 @@ public class TwoBallSpinTest extends LinearOpMode {
         PanelsCameraStream.INSTANCE.startStream(cameraStream, CAMERA_STREAM_FPS);
 
         telemetry.addLine("Motor RPM Test: press START");
-        telemetry.addData("Motor", MOTOR_NAME);
+        telemetry.addData("Motor0", MOTOR0_NAME);
+        telemetry.addData("Motor1", MOTOR1_NAME);
         telemetry.update();
 
         waitForStart();
 
         while (opModeIsActive()) {
-            boolean a = gamepad1.a, b = gamepad1.b;
-            boolean up = gamepad1.dpad_up, down = gamepad1.dpad_down;
-            boolean left = gamepad1.dpad_left, right = gamepad1.dpad_right;
+            // Combine the Driver Station gamepad with the Panels (browser) gamepad
+            Gamepad pad1 = panelsPad1.asCombinedFTCGamepad(gamepad1);
+            boolean a = pad1.a, b = pad1.b;
+            boolean up = pad1.dpad_up, down = pad1.dpad_down;
+            boolean left = pad1.dpad_left, right = pad1.dpad_right;
 
             if (a && !pA) on = !on;
-            if (b && !pB) {
-                reversed = !reversed;
-                motor.setDirection(reversed ? DcMotorEx.Direction.REVERSE : DcMotorEx.Direction.FORWARD);
-            }
+//            if (b && !pB) {
+//                reversed = !reversed;
+//                motor.setDirection(reversed ? DcMotorEx.Direction.REVERSE : DcMotorEx.Direction.FORWARD);
+//            }
             if (up && !pUp) targetRpm += LARGE_STEP;
             if (down && !pDown) targetRpm -= LARGE_STEP;
             if (right && !pRight) targetRpm += SMALL_STEP;
             if (left && !pLeft) targetRpm -= SMALL_STEP;
-            if (gamepad1.back) {
+            if (pad1.back) {
                 on = false;
                 targetRpm = 0;
             }
@@ -148,8 +165,10 @@ public class TwoBallSpinTest extends LinearOpMode {
 
             if (on) {
                 motor.setVelocity(targetRpm * TICKS_PER_REV / 60.0);
+                motor1.setVelocity(targetRpm * TICKS_PER_REV / 60.0);
             } else {
                 motor.setPower(0);
+                motor1.setPower(0);
             }
 
             // Color -> servo. I2C reads are slow, so only read every COLOR_LOOP_INTERVAL loops,
@@ -172,12 +191,12 @@ public class TwoBallSpinTest extends LinearOpMode {
             }
 
             telemetry.addLine("=== Motor RPM Test ===");
-            telemetry.addLine("A on/off | dpad U/D +-100, R/L +-10 | B reverse | back stop");
-            telemetry.addData("Motor", MOTOR_NAME);
+            telemetry.addLine("A on/off | dpad U/D +-100, R/L +-10 | back stop");
             telemetry.addData("State", on ? "ON" : "OFF");
-            telemetry.addData("Direction", reversed ? "REVERSE" : "FORWARD");
+//            telemetry.addData("Direction", reversed ? "REVERSE" : "FORWARD");
             telemetry.addData("Target RPM", targetRpm);
-            telemetry.addData("Actual RPM", "%.0f", Math.abs(motor.getVelocity()) * 60.0 / TICKS_PER_REV);
+            telemetry.addData("Actual RPM front", "%.0f", Math.abs(motor.getVelocity()) * 60.0 / TICKS_PER_REV);
+            telemetry.addData("Actual RPM back", "%.0f", Math.abs(motor1.getVelocity()) * 60.0 / TICKS_PER_REV);
             telemetry.addData("Ticks/rev", TICKS_PER_REV);
             telemetry.addData("HSV Top", "%.0f / %.2f / %.2f", hsvTop[0], hsvTop[1], hsvTop[2]);
             telemetry.addData("Color Top", seenTop);
