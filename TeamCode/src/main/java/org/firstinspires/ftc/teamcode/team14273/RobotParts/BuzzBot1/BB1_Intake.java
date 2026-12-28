@@ -24,19 +24,26 @@ public class BB1_Intake implements PartsInterfaceStatic {
 
    static String motorIntakeName = "motor0B";
    static String motorTransferName = "motor1B";
-   static String servoGateName = "servo0B";
+   static String servoGateName = "servo0";
 //   static String servoGateRName = "servo1B";
-   static String servoFlowerLName = "servo1";
-   static String servoFlowerRName = "servo2";
+   static String servoFlowerLName = "servo0B";
+   static String servoFlowerRName = "servo5";
 
-   static final double servoGateOpen = 1;
-   static final double servoGateClosed = 0;
+   /* 20261228 Servo measurements
+   Gate:  0.838 open, 0.385 closed
+   FlowerR:  0.259 up, 0.990 down
+   FlowerL:  0.841 up, 0.130 down
+   Turret: 0.5 middle, 0.258 left 90, 0.160 left 180, 0.732 right 90, 0.974 right 180
+   */
+
+   static final double servoGateOpen = 0.838;
+   static final double servoGateClosed = 0.385;
 //   static final double servoGateROpen = 1;
 //   static final double servoGateRClosed = 0;
-   static final double servoFlowerLStowed = 0;
-   static final double servoFlowerRStowed = 0;
-   static final double servoFlowerLDeployed = 1;
-   static final double servoFlowerRDeployed = 1;
+   static final double servoFlowerLStowed = 0.841;
+   static final double servoFlowerLDeployed = 0.130;
+   static final double servoFlowerRStowed = 0.259;
+   static final double servoFlowerRDeployed = 0.990;
 
    static final int reverseTicks = 10; //10;
    public static boolean intakeRunning = false;
@@ -60,7 +67,7 @@ public class BB1_Intake implements PartsInterfaceStatic {
       servoGate = new ServoSSR(parts.robotV2.getServoByName(servoGateName)).setDirectionSSR(Servo.Direction.FORWARD).setSweepTime(500);
 //      servoGateR = new ServoSSR(parts.robotV2.getServoByName(servoGateRName)).setDirectionSSR(Servo.Direction.REVERSE).setSweepTime(250);
       servoFlowerL = new ServoSSR(parts.robotV2.getServoByName(servoFlowerLName)).setDirectionSSR(Servo.Direction.FORWARD).setSweepTime(1000);
-      servoFlowerR = new ServoSSR(parts.robotV2.getServoByName(servoFlowerRName)).setDirectionSSR(Servo.Direction.REVERSE).setSweepTime(1000);
+      servoFlowerR = new ServoSSR(parts.robotV2.getServoByName(servoFlowerRName)).setDirectionSSR(Servo.Direction.FORWARD).setSweepTime(1000);
 
       motorIntake = parts.robotV2.getMotorByName(motorIntakeName);
       motorTransfer = parts.robotV2.getMotorByName(motorTransferName);
@@ -162,13 +169,14 @@ public class BB1_Intake implements PartsInterfaceStatic {
       intakeRunning = true;
       motorIntake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
       motorTransfer.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-      motorIntake.setPower(1);
-      motorTransfer.setPower(1);
+      motorIntake.setPower(0.5);
+      motorTransfer.setPower(0.5);
    }
 
    public static void transferOff() {
       transferRunning = false;
       motorTransfer.setPower(0);
+      motorIntake.setPower(0); // 20261228 Added this; want intake at 100% while intaking.  Set it separately?
    }
 
    public static void gateOpen() {

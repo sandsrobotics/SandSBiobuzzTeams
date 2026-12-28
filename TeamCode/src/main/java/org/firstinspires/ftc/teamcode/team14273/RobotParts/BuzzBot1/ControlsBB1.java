@@ -113,10 +113,10 @@ public class ControlsBB1 extends Controls {
       }
 
       if (buttonMgr.getState(1, Buttons.dpad_up, State.wasTapped)) {
-         //BB1_Intake.flowerStow();
+         BB1_Intake.flowerStow();
       }
       if (buttonMgr.getState(1, Buttons.dpad_down, State.wasTapped)) {
-         //BB1_Intake.flowerDeploy();
+         BB1_Intake.flowerDeploy();
       }
 
       //normal operation

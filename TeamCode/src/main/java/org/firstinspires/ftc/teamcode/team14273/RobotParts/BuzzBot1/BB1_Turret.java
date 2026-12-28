@@ -27,13 +27,20 @@ public class BB1_Turret implements PartsInterfaceStatic {
    public static ServoSSR servoLedTurret;
    public static ServoSSR servoLedLL;
 
-   public static double servoTurretOffset = 0.0;
+   public static double servoTurretOffset = 0.0;    // 20261228 0.5 verified centered(ish?)
 //   public static double servoTurretROffset = 0.0;
 
-   public static double turretSweepRange = 180;
+   /* 20261228 Servo measurements
+   Gate:  0.838 open, 0.385 closed
+   FlowerR:  0.259 up, 0.990 down
+   FlowerL:  0.841 up, 0.130 down
+   Turret: 0.5 middle, 0.258 left 90, 0.016 left 180, 0.732 right 90, 0.974 right 180
+   */
+
+   public static double turretSweepRange = 360;
 //   public static double turretSweepRangeR = 110;
-   public static double turretTurn90 = -0.33;  //todo: measure this
-   public static double turret1Degree = turretTurn90 / 90;
+   public static double turretTurn180 = -(0.5-0.016);//-0.33;  //todo: measure this
+   public static double turret1Degree = turretTurn180 / 180;
 
    public static DcMotorEx motorSpin1;
    public static DcMotorEx motorSpin2;
@@ -41,10 +48,10 @@ public class BB1_Turret implements PartsInterfaceStatic {
    static String motorSpin1Name = "motor2B";
    static String motorSpin2Name = "motor3B";
 //   static String servoHoodName = "servo2B";
-   static String servoTurretName = "servo5";
+   static String servoTurretName = "servo2";
 //   static String servoTurretRName = "servo5B";
-   static String servoLedTurretName = "servo3B";
-   static String servoLedLLName = "servo0";
+   static String servoLedTurretName = "servo1B";  //placeholder
+   static String servoLedLLName = "servo2B";      //placeholder
 
    static double spinTicks = 28.0;
    static int spinMotorRPM = 6000;
