@@ -71,6 +71,7 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
             TelemetryMgr.message(Category.MANDATORY, "(Press X) Drive",  parts.useForzaControls ? "Forza" : "Arcade");
             TelemetryMgr.message(Category.MANDATORY, "(Press B) SlowShoot", BB1_Turret.slowForTest ? "True" : "False");
             TelemetryMgr.message(Category.MANDATORY, "(Press DOWN) Center Position");
+            TelemetryMgr.message(Category.MANDATORY, "(Press LEFT) Audience R/B Position");
             parts.initLoop();
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_up, ButtonMgr.State.wasTapped)) {
                 teamRed = !teamRed;
@@ -82,12 +83,14 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
                 BB1_Turret.slowForTest = !BB1_Turret.slowForTest;
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_down, ButtonMgr.State.wasPressed))
                 parts.pinpoint.setPosition(parts.fieldStartPosition);
+            if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_left, ButtonMgr.State.wasPressed))
+                parts.pinpoint.setPosition(BB1_Misc.redOrBlue(BB1_Misc.fieldStartPositionRedAudience));
 
             sleep(20);
         }
 
-        if (teamRed) BB1_Misc.setAllianceBlue();
-        else BB1_Misc.setAllianceRed();
+        if (teamRed) BB1_Misc.setAllianceRed();
+        else BB1_Misc.setAllianceBlue();
 
         parts.preRun();
 
