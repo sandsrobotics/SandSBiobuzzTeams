@@ -79,11 +79,26 @@ public class BB1_Turret implements PartsInterfaceStatic {
    public static int spinnerTolerance = 50; // 75;
    public static int spinnerUndershoot = 100;
 
-   static final double[][] turretTable = {{50, 0.012, 1550},   // distance, hood position, spinner speed
-                                         {75, 0.260, 1550},
-                                         {100, 0.310, 1550},
-                                         {120, 0.32, 1550},
-                                         {140, 0.482, 1550}};
+   static final double[][] turretTable = {{36, 0, 1550},   // distance, hood position, spinner speed
+                                         {48, 0, 1625},
+                                         {50.9, 0, 1630},
+                                         {60, 0, 1775}};
+
+                     /* Anjan 20261229:
+                     interpolation
+                     Straight Mid: (-12, 48): 600 800 1550
+                     Straight Far: (-12, 60): 600 800 1625
+                     Angle Mid: (-48, 48): 600 800 1630
+                     Angle Far: (-48, 60): 600 800 1775
+                      */
+
+                     /* Mr K:  I'm guessing the X and Y might be reversed?  X should be high when far, y should be high when angled.  Fixed?:
+                     *** RedAudience Target is (12, -12), using Pythagorean theorem...
+                     Straight Mid: (48, -12): 1550  ==> 36
+                     Straight Far: (60, -12): 1625 ==> 48
+                     Angle Mid: (48, -48): 1630 ==> 50.91169
+                     Angle Far: (60, -48): 1775 ==> 60
+                      */
 
    public static int roundRobin = 0;
    public static int roundRobinLoop = 0;

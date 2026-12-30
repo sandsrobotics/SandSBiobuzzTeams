@@ -97,8 +97,8 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
         // automate things that were manual:
         //   set drive speed to full, arm turret parts, turn on intake
         if (!BB1_Misc.modeDemo) BB1_Misc.fullSpeed(true);    // driver won't have to press right bumper
-        BB1_Turret.armTurret(false);
-        BB1_Turret.armSpinner(false);
+        BB1_Turret.armTurret(true);
+        BB1_Turret.armSpinner(true);
         BB1_Intake.intakeRunning = false;
 //        BB1_Tasks.smIntakeOn.restart();
 
