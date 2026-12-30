@@ -169,8 +169,8 @@ public class BB1_Intake implements PartsInterfaceStatic {
       intakeRunning = true;
       motorIntake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
       motorTransfer.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-      motorIntake.setPower(0.5);
-      motorTransfer.setPower(0.5);
+      motorIntake.setPower(0.52);
+      motorTransfer.setPower(0.695);
    }
 
    public static void transferOff() {

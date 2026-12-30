@@ -79,11 +79,11 @@ public class BB1_Turret implements PartsInterfaceStatic {
    public static int spinnerTolerance = 50; // 75;
    public static int spinnerUndershoot = 100;
 
-   static final double[][] turretTable = {{50, 0.012, 1850},   // distance, hood position, spinner speed
-                                         {75, 0.260, 1850},
-                                         {100, 0.310, 1850},
-                                         {120, 0.32, 1850},
-                                         {140, 0.482, 1850}};
+   static final double[][] turretTable = {{50, 0.012, 1550},   // distance, hood position, spinner speed
+                                         {75, 0.260, 1550},
+                                         {100, 0.310, 1550},
+                                         {120, 0.32, 1550},
+                                         {140, 0.482, 1550}};
 
    public static int roundRobin = 0;
    public static int roundRobinLoop = 0;
@@ -306,15 +306,17 @@ public class BB1_Turret implements PartsInterfaceStatic {
 
    public static void pauseTurret(boolean pause) {
 //      if (TB_Misc.isAuto()) return;  // don't pause the turret in autonomous
-      turretPaused = pause;
-      if (!turretArmed) return;
-      if (pause) {
-//         servoTurretL.setPosition(0.5);
-//         servoTurretR.setPosition(0.5);
-         turretPosSetting[0] = 0.5;
-//         turretRPosSetting[0] = 0.5;
-         LEDSettingTurret[0] = BB1_Misc.rgbIndicatorColor.Off.color;
-      }
+      turretPaused = false;
+      return;
+//      turretPaused = pause;
+//      if (!turretArmed) return;
+//      if (pause) {
+////         servoTurretL.setPosition(0.5);
+////         servoTurretR.setPosition(0.5);
+//         turretPosSetting[0] = 0.5;
+////         turretRPosSetting[0] = 0.5;
+//         LEDSettingTurret[0] = BB1_Misc.rgbIndicatorColor.Off.color;
+//      }
    }
 
    public static void armSpinner(boolean arm) {
