@@ -19,11 +19,11 @@ public class BB1_Misc {
    public static double speedFast = 1.0;
    public static float speedFactor = (float)speedNormal;  // this is float on purpose so drivedata overload is correct!
 
-//   public static final Position fieldStartPositionRedFar = new Position(-40, -56, 180);
    public static final Position fieldStartPositionRedFar = new Position(-63.5, -16, 0);
    public static final Position fieldStartPositionRedAudience = new Position(63.5, -16, 180);  // todo: update this
-   public static Position fieldStartPositionRed = fieldStartPositionRedAudience.clone();
-   public static Position fieldStartPosition = fieldStartPositionRed.clone();
+//   public static Position fieldStartPositionRed = fieldStartPositionRedAudience.clone();
+//   public static Position fieldStartPosition = fieldStartPositionRed.clone();
+
 
    public static boolean modeDemo = false;
    public static boolean useLedLightShow = false;
@@ -33,13 +33,13 @@ public class BB1_Misc {
 
    static boolean modeTeleOp = true;
    static boolean allianceRed = true;
-   static boolean autoAudience = true;
+   static boolean sideAudience = true;
    public static Position targetCurrent = targetRedAudience;
    public static boolean servosInit = false;
    public static boolean noPosition = true;
    public static boolean controlsFullSpeed = false;
-//   public static boolean forza = false;
    public static Position currentPosition = new Position();
+   public static Position fieldStartPosition = fieldStartPositionRedAudience.clone();
 
    public static PositionTolerance toleranceImpossible = new PositionTolerance (0.5, 0.5, 250);
    public static PositionTolerance toleranceHigh = new PositionTolerance (1.0, 1.0, 250);
@@ -58,26 +58,21 @@ public class BB1_Misc {
 
    public static void setAllianceRed() {
       allianceRed = true;
-//      targetCurrent = targetRedAudience;
-      targetCurrent = isAutoAudience() ? targetRedAudience : targetRedFar;
-      fieldStartPosition = redOrBlue(fieldStartPositionRed);
+      targetCurrent = isSideAudience() ? targetRedAudience : targetRedFar;
+      fieldStartPosition = isSideAudience() ? fieldStartPositionRedAudience : fieldStartPositionRedFar;
    }
    public static void setAllianceBlue() {
       allianceRed = false;
-//      targetCurrent = targetBlueAudience;
-      targetCurrent = isAutoAudience() ? targetBlueAudience : targetBlueFar;
-      fieldStartPosition = redOrBlue(fieldStartPositionRed);
-
+      targetCurrent = isSideAudience() ? targetBlueAudience : targetBlueFar;
+      fieldStartPosition = isSideAudience() ?  redOrBlue(fieldStartPositionRedAudience) :  redOrBlue(fieldStartPositionRedFar);
    }
-   public static void setAutoAudience() {
-      autoAudience = true;
-      fieldStartPositionRed = fieldStartPositionRedAudience.clone();
+   public static void setSideAudience() {
+      sideAudience = true;
       fieldStartPosition = redOrBlue(fieldStartPositionRedAudience);
       targetCurrent = isAllianceRed() ? targetRedAudience : targetBlueAudience;
    }
-   public static void setAutoFar() {
-      autoAudience = false;
-      fieldStartPositionRed = fieldStartPositionRedFar.clone();
+   public static void setSideFar() {
+      sideAudience = false;
       fieldStartPosition = redOrBlue(fieldStartPositionRedFar);
       targetCurrent = isAllianceRed() ? targetRedFar : targetBlueFar;
    }
@@ -94,7 +89,8 @@ public class BB1_Misc {
 
    public static boolean isAllianceBlue() { return !allianceRed; }
    public static boolean isAllianceRed() { return allianceRed; }
-   public static boolean isAutoAudience() { return autoAudience; }
+   public static boolean isSideAudience() { return sideAudience; }
+   public static boolean isSideFar() { return !sideAudience; }
 
    public static Position redOrBlue (double X, double Y, double R) {
       if (BB1_Misc.isAllianceRed()) {
@@ -110,11 +106,11 @@ public class BB1_Misc {
       }
    }
    public static Position redOrBlue (Position pos) {
-      if (!BB1_Misc.isAllianceRed()) {
-         return new Position(pos.X, -pos.Y, -pos.R);
+      if (BB1_Misc.isAllianceRed()) {
+         return pos.clone();
       }
       else {
-         return pos.clone();
+         return new Position(pos.X, -pos.Y, -pos.R);
       }
    }
 

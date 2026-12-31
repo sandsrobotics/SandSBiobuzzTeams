@@ -19,7 +19,6 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
 
     public Parts parts;
 
-//    boolean teamRed = false;
     boolean teamRed = BB1_Misc.isAllianceRed();
 
     @Override
@@ -37,12 +36,8 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
         parts.useDrivetrainEncoders = true;
         parts.reverseDrive = false;
         parts.useDistanceSensors = false;
-//        parts.fieldStartPosition = new Position(36,-63,90);  // red side, to the right, facing forward
-        parts.fieldStartPosition = new Position(0,0,180);  // center, facing back ball
+        parts.fieldStartPosition = new Position(0,0,180);  // center, facing back wall
             // reminder: Y goes away from red.
-//        parts.odoRobotOffset = new Position (2.25,0,0);  // if this is inherent to the robot, should it be in PartsDS?
-//        parts.slamraRobotOffset = new Position(-8,-0.75,0); //new Position(-8,-1,0);
-//        parts.pinpointRobotOffset = new Position (-56.0,52.0,0);  // In mm, Refer to User Guide, Y offset of X, X offset of Y, R will be ignored
         parts.speedMaximum = 1;
 //        DSAprilTag.USE_WEBCAM = true;
         parts.useForzaControls = false;
@@ -67,15 +62,16 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
         while (!isStarted()) {
             TelemetryMgr.message(Category.MANDATORY, "Press Play to start");
             TelemetryMgr.message(Category.MANDATORY, "Heading", (parts.positionMgr.headingOnly==null) ? "(null)" : parts.positionMgr.headingOnly.toString(2));
-            TelemetryMgr.message(Category.MANDATORY, "(Press UP) Team", teamRed ? "Blue" : "Red");
+            TelemetryMgr.message(Category.MANDATORY, "(Press UP) Team", teamRed ? "Red" : "Blue");
             TelemetryMgr.message(Category.MANDATORY, "(Press X) Drive",  parts.useForzaControls ? "Forza" : "Arcade");
             TelemetryMgr.message(Category.MANDATORY, "(Press B) SlowShoot", BB1_Turret.slowForTest ? "True" : "False");
             TelemetryMgr.message(Category.MANDATORY, "(Press DOWN) Center Position");
             TelemetryMgr.message(Category.MANDATORY, "(Press LEFT) Audience R/B Position");
+            TelemetryMgr.message(Category.MANDATORY, "(Press RIGHT) Far R/B Position");
             parts.initLoop();
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_up, ButtonMgr.State.wasTapped)) {
                 teamRed = !teamRed;
-                if (teamRed) BB1_Misc.setAllianceBlue(); else BB1_Misc.setAllianceRed();
+                if (teamRed) BB1_Misc.setAllianceRed(); else BB1_Misc.setAllianceBlue();
             }
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.x, ButtonMgr.State.wasPressed))
                 parts.useForzaControls = !parts.useForzaControls;
@@ -83,8 +79,14 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
                 BB1_Turret.slowForTest = !BB1_Turret.slowForTest;
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_down, ButtonMgr.State.wasPressed))
                 parts.pinpoint.setPosition(parts.fieldStartPosition);
-            if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_left, ButtonMgr.State.wasPressed))
+            if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_left, ButtonMgr.State.wasPressed)) {
                 parts.pinpoint.setPosition(BB1_Misc.redOrBlue(BB1_Misc.fieldStartPositionRedAudience));
+                BB1_Misc.setSideAudience();
+            }
+            if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_right, ButtonMgr.State.wasPressed)) {
+                parts.pinpoint.setPosition(BB1_Misc.redOrBlue(BB1_Misc.fieldStartPositionRedFar));
+                BB1_Misc.setSideFar();
+            }
 
             sleep(20);
         }
