@@ -235,6 +235,13 @@ public class BB1_Turret implements PartsInterfaceStatic {
 
    public static void roundRobinSetting() {
       //todo:replace this with a StateMachine
+
+      // always do the turret
+      if (turretPosSetting[0] != turretPosSetting[1]) {
+         turretPosSetting[1] = turretPosSetting[0];
+         servoTurret.setPosition(turretPosSetting[0]);
+      }
+
       roundRobinLoop = 0;
       do {
          roundRobinLoop++;
@@ -244,7 +251,7 @@ public class BB1_Turret implements PartsInterfaceStatic {
             if (LEDSettingTurret[0] != LEDSettingTurret[1]) {
                LEDSettingTurret[1] = LEDSettingTurret[0];
                servoLedTurret.setPosition(LEDSettingTurret[0]);
-            } else roundRobin=3; //++;
+            } else roundRobin=5; //++;
          }
 //         if (roundRobin == 2) {
 //            if (hoodPosSetting[0] != hoodPosSetting[1]) {

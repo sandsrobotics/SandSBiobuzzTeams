@@ -45,7 +45,7 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
 //        parts.pinpointRobotOffset = new Position (-56.0,52.0,0);  // In mm, Refer to User Guide, Y offset of X, X offset of Y, R will be ignored
         parts.speedMaximum = 1;
 //        DSAprilTag.USE_WEBCAM = true;
-        parts.useForzaControls = true;
+        parts.useForzaControls = false;
         BB1_Misc.modeDemo = false;
         BB1_Misc.useLedLightShow = false;
 
