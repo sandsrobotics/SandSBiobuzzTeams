@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.team14273.RobotParts.BuzzBot1;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
 
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.Common.Parts;
@@ -7,6 +8,7 @@ import org.firstinspires.ftc.teamcode.team14273.RobotParts.Common.StateMachine;
 import org.firstinspires.ftc.teamcode.team14273.Tools.DataTypes.NavigationTarget;
 import org.firstinspires.ftc.teamcode.team14273.Tools.DataTypes.Position;
 import org.firstinspires.ftc.teamcode.team14273.Tools.DataTypes.PositionTolerance;
+import org.firstinspires.ftc.teamcode.team14273.Tools.Functions;
 
 
 public class BB1_TasksAutoRedAud {
@@ -240,7 +242,7 @@ public class BB1_TasksAutoRedAud {
         return new NavigationTarget(pos, tolerance, maxSpeed, timeLimit, noSlow, PIDmove, PIDrotate);
     }
 
-    // These could also be stored in TB_Misc (and in fact they are!)
+    // These could also be stored in BB1_Misc (and in fact they are!)
     static PositionTolerance toleranceImpossible = new PositionTolerance (0.5, 0.5, 250);
     static PositionTolerance toleranceHigh = new PositionTolerance (1.0, 1.0, 250);
     static PositionTolerance toleranceMedium = new PositionTolerance (2.0, 2.0, 125);
@@ -248,4 +250,14 @@ public class BB1_TasksAutoRedAud {
     //    static PositionTolerance toleranceLow = new PositionTolerance(2.0,6.0,5.0,50);
     static PositionTolerance toleranceTransition = new PositionTolerance(6.0,90.0,0);
 
+    /* The following (which should probably move somewhere more permanent) are intended to
+    convert Pedropath Pose coordinates to ftc Position coordinates and vice versa.  */
+
+    static Pose pos2pose (Position pos) {
+        return new Pose(pos.Y + 72, 72 - pos.X, Math.toRadians(pos.R - 90));
+    }
+
+    static Position pose2pos (Pose pose) {
+        return new Position(72 - pose.y(), pose.x() - 72, Functions.normalizeAngle(Math.toDegrees(pose.heading()) + 90));
+    }
 }

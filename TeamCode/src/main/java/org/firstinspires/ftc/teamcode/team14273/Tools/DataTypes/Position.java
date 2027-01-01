@@ -11,6 +11,7 @@ public class Position
         this.X = X;
         this.Y = Y;
         this.R = R;
+//        this.R = Functions.normalizeAngle(R);  // improvement? need to check if it would impact anything
     }
 
     public Position(double X, double Y){
