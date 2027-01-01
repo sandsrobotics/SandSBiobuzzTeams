@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.team14273;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.team14273.RobotParts.BuzzBot1.BB1_Intake;
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.BuzzBot1.BB1_Misc;
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.BuzzBot1.BB1_TasksAutoRedAud;
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.BuzzBot1.BB1_Turret;
@@ -11,15 +10,13 @@ import org.firstinspires.ftc.teamcode.team14273.RobotParts.Common.ButtonMgr;
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.Common.Parts;
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.Common.TelemetryMgr;
 import org.firstinspires.ftc.teamcode.team14273.RobotParts.Common.TelemetryMgr.Category;
-import org.firstinspires.ftc.teamcode.team14273.Tools.DataTypes.Position;
-
 
 @Autonomous(name = "1 BuzzBot Auto Red Audience", group = "14273")
 public class BuzzBot_AutoRedAudience extends  LinearOpMode {
 
     public Parts parts;
-    boolean teamRed = BB1_Misc.isAllianceRed();
 
+    boolean teamRed = true;
     boolean startAudience = true;
 
     @Override
@@ -37,8 +34,9 @@ public class BuzzBot_AutoRedAudience extends  LinearOpMode {
         parts.useDrivetrainEncoders = true;
         parts.reverseDrive = false;
         parts.useDistanceSensors = false;
-        parts.fieldStartPosition = new Position(63, -16, 180);  // p_startAutoRedAudience.
-        // reminder: Y goes away from red.
+//        LK: the field start position is stored in BB1_Misc; let's edit it there and not cause confusion
+//        parts.fieldStartPosition = new Position(63, -16, 180);  // p_startAutoRedAudience.
+        // reminder: Y goes away from red, x toward audience
         parts.speedMaximum = 1;
 //        DSAprilTag.USE_WEBCAM = true;
         parts.useForzaControls = false;
@@ -49,15 +47,17 @@ public class BuzzBot_AutoRedAudience extends  LinearOpMode {
 
         settingsOverride();
 
+        if (teamRed) BB1_Misc.setAllianceRed(); else BB1_Misc.setAllianceBlue();
+        if (startAudience) BB1_Misc.setSideAudience(); else BB1_Misc.setSideFar();
+        parts.fieldStartPosition = BB1_Misc.fieldStartPosition;
+
         parts.setup();
         settingsOverrideParts();
+        parts.pinpoint.pinpointFieldStart = BB1_Misc.fieldStartPosition;
+        parts.drivetrain.accelControl = false;
         parts.preInit();
 
-//        TODO
-//        if (teamBlue) BB1_Misc.setAllianceBlue(); else BB1_Misc.setAllianceRed();
-//        if (startNear) BB1_Misc.setAutoAudience(); else BB1_Misc.setAutoScore();
-//        parts.fieldStartPosition = TB_Misc.fieldStartPosition;
-//        parts.pinpoint.pinpointFieldStart = TB_Misc.fieldStartPosition; // not constructed yet
+//        parts.controls.controlMode=100;  // use this for special auto-testing controls (if needed)
 
         TelemetryMgr.setDebugLevel(10);
         TelemetryMgr.enableAllCategories();
@@ -80,9 +80,7 @@ public class BuzzBot_AutoRedAudience extends  LinearOpMode {
             }
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_down, ButtonMgr.State.wasTapped)) {
                 startAudience = !startAudience;
-
-            // TODO
-            //  if (startAudience) BB1_Misc.setAutoAudience(); else BB1_Misc.setAutoScore();
+                if (startAudience) BB1_Misc.setSideAudience(); else BB1_Misc.setSideFar();
                 parts.fieldStartPosition = BB1_Misc.fieldStartPosition;
                 parts.pinpoint.pinpointFieldStart = BB1_Misc.fieldStartPosition;
                 parts.pinpoint.preRun();
