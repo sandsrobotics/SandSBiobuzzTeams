@@ -59,8 +59,8 @@ public class BB1_Turret implements PartsInterfaceStatic {
 //   static double servoHoodPos = 0.5;
    public static double turretAngle;
    static double turretPos;
-   static double spinnerTargetSpeed = 1500;
-   static double spinnerManualSpeed = 1500;
+   static double spinnerTargetSpeed = 1600; // 1500.
+   static double spinnerManualSpeed = 1600; // 1500
    static double spinnerIdleSpeed = 500;
    public static PIDFCoefficients spinnerPID = new PIDFCoefficients(100,0,0,12.4);
    public static int manualTurretOffest = 0;
@@ -77,7 +77,7 @@ public class BB1_Turret implements PartsInterfaceStatic {
    public static boolean slowForTest = false;
 
    public static int spinnerTolerance = 50; // 75;
-   public static int spinnerUndershoot = 100;
+   public static int spinnerUndershoot = 50; // 100
 
    static final double[][] turretTable = {{36, 0, 1550},   // distance, hood position, spinner speed
                                          {48, 0, 1625},

@@ -94,7 +94,9 @@ public class BB1_TasksAutoRedAud {
         Position p_nearRedScoreFlower       = new Position(-47.5, -25, 180);
         Position p_atRedScoreFlower         = new Position(-57, -25, 180);
         Position p_atRedScoreFlowerStrafe   = new Position(-57, -21, 180);
-        Position p_atRedScoreFlowerStrafe2   = new Position(-40, -33, 130);
+        Position p_atRedScoreFlowerStrafe2   = new Position(-51, -21, 180);
+        Position p_atRedScoreFlowerStrafe3   = new Position(-40, -33, 130);
+
         Position p_atRedScorePostFlower   = new Position(-52, -18, 132);
 
         autoSpeed = 0.75; //1.0; //0.75;  //0.5;  // todo: remember to change this back to 1
@@ -134,6 +136,8 @@ public class BB1_TasksAutoRedAud {
         task.addDelayOf(500); // Allow pollen to be grabbed.
         task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScoreFlowerStrafe2)) );
         task.addDelayOf(500); // Allow pollen to be grabbed.
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScoreFlowerStrafe3)) );
+        task.addDelayOf(500); // Allow pollen to be grabbed.
         task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScorePostFlower)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
         task.addRunOnce(BB1_Intake::flowerStow);
@@ -171,9 +175,9 @@ public class BB1_TasksAutoRedAud {
             BB1_Turret.armTurret(true);
             BB1_Turret.armSpinner(true);
         });
-        task.addWaitFor(BB1_Turret::isSpinnerInToleranceV2, 2000);  //added for the fist shot only?
         task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_shootAutoRedAudPreload)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
+        task.addWaitFor(BB1_Turret::isSpinnerInToleranceV2, 2000);  //added for the fist shot only?
         task.addRunOnce(BB1_Tasks.smLaunch::restart);
         task.addWaitFor(BB1_Tasks.smLaunch::isDone);
 
