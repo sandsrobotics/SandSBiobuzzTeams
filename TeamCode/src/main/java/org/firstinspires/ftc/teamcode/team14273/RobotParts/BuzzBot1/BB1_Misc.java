@@ -19,8 +19,9 @@ public class BB1_Misc {
    public static double speedFast = 1.0;
    public static float speedFactor = (float)speedNormal;  // this is float on purpose so drivedata overload is correct!
 
-   public static final Position fieldStartPositionRedFar = new Position(-63.5, -16, 0);
-   public static final Position fieldStartPositionRedAudience = new Position(63.5, -16, 180);  // todo: update this
+   public static final Position fieldStartPositionRedFar = new Position(-62.5, -16.5, 0);
+//   public static final Position fieldStartPositionRedAudience = new Position(63.5, -16, 180);  // todo: update this
+   public static final Position fieldStartPositionRedAudience = new Position(62.5, -16.5, 180);
 //   public static Position fieldStartPositionRed = fieldStartPositionRedAudience.clone();
 //   public static Position fieldStartPosition = fieldStartPositionRed.clone();
 

@@ -79,17 +79,23 @@ public class BB1_TasksAutoRedAud {
         // Do not give the orchestrator task the same group name or it will be stopped by the subtasks.
 
 
-        Position p_startAutoRedAud          = new Position(63, -16, 180);
-        Position p_parkRedZero              = new Position(-24, -60, 180);
-        Position p_nearRedAudCorner         = new Position(64, -51, -90);
-        Position p_atRedAudCorner           = new Position(64, -63, -90);
-        Position p_atRedAudCornerStrafe     = new Position(58, -63, -90);
+        Position p_startAutoRedAud          = new Position(62.5, -16.5, 180);
+        Position p_shootAutoRedAudPreload   = new Position(56.5, -16.5, 180);
 
-        Position p_checkForTipOne           = new Position(63, -36, 180);
-        Position p_atRedScore               = new Position(-57, -36, 180);
-        Position p_nearRedScoreFlower       = new Position(-50, -24, 180);
-        Position p_atRedScoreFlower         = new Position(-58, -24, 180);
-        Position p_atRedScoreFlowerStrafe   = new Position(-58, -20, 180);
+        Position p_parkRedZero              = new Position(-20, -62, 180);
+        Position p_nearRedAudCorner         = new Position(63, -47, -90);
+        Position p_atRedAudCorner           = new Position(64, -63, -90);
+        Position p_atRedAudCornerStrafe     = new Position(54, -63, -90);
+
+        Position p_preCheckForTipOne           = new Position(56, -51.5, -90);
+        Position p_checkForTipOne           = new Position(48.5, -38, 155);
+        Position p_atRedScore               = new Position(-54.5, -36, 180);
+
+        Position p_nearRedScoreFlower       = new Position(-47.5, -25, 180);
+        Position p_atRedScoreFlower         = new Position(-57, -25, 180);
+        Position p_atRedScoreFlowerStrafe   = new Position(-57, -21, 180);
+        Position p_atRedScoreFlowerStrafe2   = new Position(-40, -33, 130);
+        Position p_atRedScorePostFlower   = new Position(-52, -18, 132);
 
         autoSpeed = 0.75; //1.0; //0.75;  //0.5;  // todo: remember to change this back to 1
 
@@ -97,48 +103,53 @@ public class BB1_TasksAutoRedAud {
         task = smAutoRedAudPickupFromCorner;
         task.setGroups("autotest");  // will be killed by
         task.setAutoRestart(false);
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_nearRedAudCorner)) );
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetLow(p_nearRedAudCorner)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
         task.addRunOnce(BB1_Intake::intakeOn);
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedAudCorner)) );
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetLow(p_atRedAudCorner)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
-        task.addDelayOf(750); // Allow pollen to be grabbed.
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedAudCornerStrafe)) );
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedAudCorner)) );
+//        task.addDelayOf(750); // Allow pollen to be grabbed.
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetLow(p_atRedAudCornerStrafe)) );
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetLow(p_atRedAudCorner)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
-        task.addDelayOf(750); // Allow pollen to be grabbed.
+//        task.addDelayOf(750); // Allow pollen to be grabbed.
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_preCheckForTipOne)) );
+        task.addWaitFor(() -> !parts.autoDrive.isNavigating);
+//        task.addDelayOf(750); // Allow pollen to be grabbed.
 
         smAutoRedAudPickupRedScoreFlower = new StateMachine("ARAPickupFromRedScoreFlower");
         task = smAutoRedAudPickupRedScoreFlower;
         task.setGroups("autotest");  // will be killed by
         task.setAutoRestart(false);
+        task.addRunOnce(BB1_Intake::flowerDeploy);
         task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_nearRedScoreFlower)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
-        task.addRunOnce(BB1_Intake::flowerDeploy);
-        task.addDelayOf(750); // Allow flowerDeploy.
+        task.addDelayOf(500); // Allow FlowerDeploy to finish?
+        //        task.addRunOnce(BB1_Intake::flowerDeploy);  // isDone?
         task.addRunOnce(BB1_Intake::intakeOn);
         task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScoreFlower)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
         task.addDelayOf(500); // Allow pollen to be grabbed.
         task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScoreFlowerStrafe)) );
         task.addDelayOf(500); // Allow pollen to be grabbed.
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_nearRedScoreFlower)) );
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScoreFlowerStrafe2)) );
+        task.addDelayOf(500); // Allow pollen to be grabbed.
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScorePostFlower)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
         task.addRunOnce(BB1_Intake::flowerStow);
         task.addRunOnce(BB1_Intake::intakeOff);
-
 
         // Orchestrator Task!
         smAutoRedAudOrchestrator = new StateMachine("ARAOrch");
         task = smAutoRedAudOrchestrator;
         task.setGroups("orchestrator");  // will be killed by
         task.setAutoRestart(false);
-        task.setEndCriteria( () -> (smAutoRedAudOrchestrator.getRuntime() > 28000) && !BB1_Tasks.smLaunch.isRunning() );   // change to 28? seconds
-        task.setEndCriteriaRunnable( () -> {
-            StateMachine.stopGroups("autotest");
-            parts.autoDrive.stop();  // stop navigating
-            parts.autoDrive.addNavTargets(toTargetTransition(p_parkRedZero));
-        });
+//        task.setEndCriteria( () -> (smAutoRedAudOrchestrator.getRuntime() > 28000) && !BB1_Tasks.smLaunch.isRunning() );   // change to 28? seconds
+//        task.setEndCriteriaRunnable( () -> {
+//            StateMachine.stopGroups("autotest");
+//            parts.autoDrive.stop();  // stop navigating
+//            parts.autoDrive.addNavTargets(toTargetTransition(p_parkRedZero));
+//        });
 
         /*
         Auto Red Audience: 2 Tip + Park:
@@ -161,6 +172,8 @@ public class BB1_TasksAutoRedAud {
             BB1_Turret.armSpinner(true);
         });
         task.addWaitFor(BB1_Turret::isSpinnerInToleranceV2, 2000);  //added for the fist shot only?
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_shootAutoRedAudPreload)) );
+        task.addWaitFor(() -> !parts.autoDrive.isNavigating);
         task.addRunOnce(BB1_Tasks.smLaunch::restart);
         task.addWaitFor(BB1_Tasks.smLaunch::isDone);
 
@@ -174,7 +187,7 @@ public class BB1_TasksAutoRedAud {
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
 
         // 5. Move to RedScoring.
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetTransition(p_atRedScore)) );
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_atRedScore)) );
         task.addWaitFor(() -> !parts.autoDrive.isNavigating);
 
         // 6. Shoot to RedScoring.
@@ -192,7 +205,7 @@ public class BB1_TasksAutoRedAud {
         task.addWaitFor(BB1_Tasks.smLaunch::isDone);
 
         // 9. Move to Red-Park-Zero.
-        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetTransition(p_parkRedZero)) );
+        task.addRunOnce(() -> parts.autoDrive.addNavTargets(toTargetMedium(p_parkRedZero)) );
     }
 
     static NavigationTarget toTargetTransition (Position pos) {

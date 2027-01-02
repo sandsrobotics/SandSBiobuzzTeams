@@ -152,7 +152,10 @@ public class BB1_Tasks {
         task.setAutoRestart(false);
         task.addRunOnce(() -> {
             BB1_Intake.servoGate.setPosition(0.5);
-//            BB1_Intake.servoGateR.setPosition(0.5);
+            BB1_Intake.servoFlowerL.setPosition(BB1_Intake.servoFlowerLStowed);
+            BB1_Intake.servoFlowerR.setPosition(BB1_Intake.servoFlowerRStowed);
+
+            //            BB1_Intake.servoGateR.setPosition(0.5);
 //            BB1_Turret.servoHood.setPosition(0.5);
             BB1_Turret.servoTurret.setPosition(0.55);
 //            BB1_Turret.servoTurretR.setPosition(0.55);
@@ -162,6 +165,8 @@ public class BB1_Tasks {
         task.addDelayOf(500);
         task.addRunOnce(() -> {
             BB1_Intake.gateOpen();
+            BB1_Intake.servoFlowerL.setPosition(BB1_Intake.servoFlowerLPartial);
+            BB1_Intake.servoFlowerR.setPosition(BB1_Intake.servoFlowerRPartial);
 //            BB1_Turret.servoHood.setPosition(0.02);
             BB1_Turret.servoTurret.setPosition(0.45);
 //            BB1_Turret.servoTurretR.setPosition(0.45);
@@ -171,6 +176,8 @@ public class BB1_Tasks {
         task.addDelayOf(500);
         task.addRunOnce(() -> {
             BB1_Intake.gateClose();
+            BB1_Intake.servoFlowerL.setPosition(BB1_Intake.servoFlowerLStowed);
+            BB1_Intake.servoFlowerR.setPosition(BB1_Intake.servoFlowerRStowed);
 //            BB1_Turret.servoHood.setPosition(0.25);
             BB1_Turret.servoTurret.setPosition(0.5);
 //            BB1_Turret.servoTurretR.setPosition(0.5);

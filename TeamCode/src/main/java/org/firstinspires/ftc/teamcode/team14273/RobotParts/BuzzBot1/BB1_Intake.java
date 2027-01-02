@@ -42,8 +42,10 @@ public class BB1_Intake implements PartsInterfaceStatic {
 //   static final double servoGateRClosed = 0;
    static final double servoFlowerLStowed = 0.841;
    static final double servoFlowerLDeployed = 0.130;
+   static final double servoFlowerLPartial = 0.721;
    static final double servoFlowerRStowed = 0.259;
    static final double servoFlowerRDeployed = 0.990;
+   static final double servoFlowerRPartial = 0.378;
 
    static final int reverseTicks = 10; //10;
    public static boolean intakeRunning = false;

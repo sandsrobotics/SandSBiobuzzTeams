@@ -33,7 +33,9 @@ public class PartsBB1 extends Parts {
         }
         useRobotV2 = true;
         isSetup = true;
-        pinpointRobotOffset = new Position(-86,-118,0);  // 14273 new chassis measured
+//        pinpointRobotOffset = new Position(-86,-118,0);  // 14273 new chassis measured
+//        pinpointRobotOffset = new Position(-94,-118,0);  // 14273 new chassis measured
+        pinpointRobotOffset = new Position(-94,-150,0);  // 14273 new chassis measured
 
 //        pinpointRobotOffset = new Position(-56.0,52.0,0);  // In mm, Refer to User Guide, Y offset of X, X offset of Y, R will be ignored
 //        odoRobotOffset = new Position (2.25,0,0);  // if this is inherent to the robot, should it be in PartsDS?
@@ -53,6 +55,7 @@ public class PartsBB1 extends Parts {
         BB1_Tasks.setup(this);
         BB1_TasksAuto.setup(this);
         BB1_TasksAutoFar.setup(this);
+        BB1_TasksAutoRedAud.setup(this);
 
         if (useODO) {
             odometry = new Odometry(this);
@@ -141,7 +144,7 @@ public class PartsBB1 extends Parts {
             BB1_TasksAuto.initialize();
             BB1_TasksAutoFar.initialize();
 //            if (!TB_Misc.isAutoNear()) TB_TasksAutoFar.initialize();
-
+            BB1_TasksAutoRedAud.initialize();
         }
         drivetrain.initialize();
         if (useIMU) imuMgr.preRun();
